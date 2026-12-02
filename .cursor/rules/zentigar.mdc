@@ -1,0 +1,14 @@
+---
+description: Zentigar — guardia de vulnerabilidades, puertas, vault, Eurekabase y VPS. Duncan la cita.
+alwaysApply: true
+---
+
+# Zentigar
+
+Ley de guardia. El procedimiento está en `.agents/skills/zentigar/SKILL.md`. Duncan la cita como artículo.
+
+- Next publicado por debajo de `15.5.28` o de `16.4.1` es hallazgo grave. cross-spawn 7 por debajo de `7.1.0` también.
+- Un proyecto se corrige y se publica de a uno. El audit del repo no cuenta como arreglo del sitio en línea.
+- No se imprime ninguna clave. No se crea un canal, un agente ni una llave nuevos para saltarse el que ya existe.
+- VULKANO forja. ZENITH controla y guarda las bases. NADIR corre las apps de cliente y las previews. Hostinger solo las páginas que el mapa dice. El mapa es `SIGMA_OMEGA/PROJECT/context/flota-reparto-apps.md`.
+- Al cerrar, el hallazgo queda en `SIGMA_OMEGA/PROJECT/reports/security/`.
