@@ -1,0 +1,36 @@
+---
+description: Cero procesos colgados en PC Mario — comandos transitorios se cierran solos
+alwaysApply: true
+---
+
+# Cero procesos colgados (PC Mario)
+
+Canónica: `~/.cursor/rules/pc-mario-no-orphan-local-servers.mdc`.
+
+Esta laptop no es playground. Un comando o servicio que el agente abre **termina y suelta RAM/CPU** antes de cerrar el turno.
+
+## Prohibido dejar vivo
+
+- `next dev` / `pnpm dev` / Vite / Nuxt / webpack-dev-server
+- Playwright `test-server`, `headless_shell`, Cypress, vitest/jest watch
+- MCP locales por `npx` / `.cmd` (Hostinger, Firebase, Supabase local)
+- Scripts `scripts/ops/*` huérfanos
+- Workers `cursor-agent` de sesiones viejas
+
+Excepción única:
+
+```
+MARIO APRUEBA DEV LOCAL: <comando>
+```
+
+## Cierre obligatorio
+
+1. El comando transitorio termina en el mismo turno. Nada de `Start-Process` sin dueño.
+2. Si lanzaste un server, mátalo al terminar.
+3. Janitor (también corre solo al start/stop del agente y cada 15 min):
+
+```powershell
+pwsh D:\Github\ZENTINEK\scripts\kill-orphan-dev-servers.ps1
+```
+
+Forja y QA van a VULKANO / preview / prod. No se prueba dejando Node vivo en la PC.
